@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Villa Serenità • Hospedaria Boutique</title>
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <!-- Ícones Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: #faf8f5;
+      color: #3e3a37;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), 
+                  url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: white;
+    }
+
+    .logo span {
+      font-style: italic;
+      font-weight: 400;
+      color: #d4b68a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #f0e6d9;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #d4b68a;
+      border-bottom: 1px solid #d4b68a;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 20px;
+      margin-top: 40px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      margin-bottom: 16px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #d4b68a;
+      color: #2c2416;
+      padding: 14px 40px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 2px;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      border: 1px solid #d4b68a;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: #d4b68a;
+      border: 1px solid #d4b68a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      margin-left: 16px;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #2c2416;
+      border-color: white;
+    }
+
+    /* Seção boas-vindas */
+    .welcome {
+      padding: 80px 0;
+      text-align: center;
+      background-color: #fff;
+    }
+
+    .welcome h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #4a3f35;
+    }
+
+    .welcome .subtitle {
+      font-style: italic;
+      color: #b2977c;
+      font-size: 1.2rem;
+      margin-bottom: 32px;
+    }
+
+    .welcome p {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      font-size: 1.1rem;
+      color: #5f5b57;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 24px;
+    }
+
+    .feature-item {
+      flex: 1 1 200px;
+      max-width: 240px;
+    }
+
+    .feature-item i {
+      font-size: 2.5rem;
+      color: #b2977c;
+      margin-bottom: 16px;
+    }
+
+    .feature-item h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    /* Quartos */
+    .rooms {
+      padding: 80px 0;
+      background-color: #faf8f5;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #4a3f35;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-style: italic;
+      color: #b2977c;
+      margin-bottom: 56px;
+    }
+
+    .rooms-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+    }
+
+    .room-card {
+      background: white;
+      flex: 1 1 300px;
+      max-width: 360px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .room-info {
+      padding: 24px;
+    }
+
+    .room-info h3 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #b2977c;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .room-info p {
+      color: #5f5b57;
+      margin-bottom: 20px;
+    }
+
+    .room-info .btn {
+      padding: 10px 24px;
+      font-size: 0.8rem;
+    }
+
+    /* Depoimentos */
+    .testimonials {
+      background-color: #fff;
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .testimonial {
+      background: #faf8f5;
+      padding: 32px 24px;
+      flex: 1 1 280px;
+      max-width: 350px;
+      border-radius: 4px;
+      font-style: italic;
+    }
+
+    .testimonial i {
+      color: #d4b68a;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .guest-name {
+      font-weight: 700;
+      margin-top: 16px;
+      font-style: normal;
+      color: #4a3f35;
+    }
+
+    /* Footer / CTA */
+    .cta {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=2057&auto=format&fit=crop') center/cover;
+      padding: 80px 0;
+      text-align: center;
+      color: white;
+    }
+
+    .cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      margin-bottom: 32px;
+      font-size: 1.2rem;
+      font-weight: 300;
+    }
+
+    footer {
+      background: #2c2416;
+      color: #c0b09c;
+      padding: 40px 0 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .social-icons {
+      margin: 20px 0;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .social-icons a {
+      color: #d4b68a;
+      font-size: 1.5rem;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero" id="inicio">
+    <nav>
+      <div class="logo">Villa <span>Serenità</span></div>
+      <div class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Acomodações</a>
+        <a href="#quartos">Quartos</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h1>O refúgio que você merece</h1>
+      <p>Conforto, natureza e hospitalidade genuína no coração da serra.</p>
+      <a href="#quartos" class="btn">Reserve agora</a>
+      <a href="#sobre" class="btn btn-outline">Conheça mais</a>
+    </div>
+  </section>
+
+  <!-- Bem-vindo -->
+  <section class="welcome" id="sobre">
+    <div class="container">
+      <h2>Bem-vindo à Villa Serenità</h2>
+      <p class="subtitle">Uma hospedaria boutique para momentos inesquecíveis</p>
+      <p>Situada entre montanhas e jardins, nossa casa oferece o equilíbrio perfeito entre elegância rústica e comodidades modernas. Cada detalhe foi pensado para que você se sinta em casa, mas com a exclusividade de um retiro especial.</p>
+      <div class="features">
+        <div class="feature-item">
+          <i class="fas fa-wifi"></i>
+          <h3>Wi-Fi premium</h3>
+          <p>Conecte-se em todos os ambientes.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-coffee"></i>
+          <h3>Café da manhã artesanal</h3>
+          <p>Produtos frescos e regionais.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-spa"></i>
+          <h3>Espaço wellness</h3>
+          <p>Sauna e massagens relaxantes.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-tree"></i>
+          <h3>Trilhas privativas</h3>
+          <p>Acesso direto à natureza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quartos -->
+  <section class="rooms" id="quartos">
+    <div class="container">
+      <h2 class="section-title">Nossas acomodações</h2>
+      <p class="section-subtitle">Escolha o espaço ideal para sua estadia</p>
+      <div class="rooms-grid">
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1974&auto=format&fit=crop" alt="Quarto Standard">
+          <div class="room-info">
+            <h3>Suíte Jardim</h3>
+            <p class="price">a partir de R$ 420 / noite</p>
+            <p>Cama queen, vista para o jardim, decoração artesanal e varanda privativa.</p>
+            <a href="#" class="btn">Reservar</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?q=80&w=1974&auto=format&fit=crop" alt="Suíte Master">
+          <div class="room-info">
+            <h3>Suíte Montanha</h3>
+            <p class="price">a partir de R$ 590 / noite</p>
+            <p>Cama king, lareira, banheira de hidromassagem e vista panorâmica.</p>
+            <a href="#" class="btn">Reservar</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <img src="https://images.unsplash.com/photo-1560185007-5f0bb1866cab?q=80&w=2070&auto=format&fit=crop" alt="Chalé">
+          <div class="room-info">
+            <h3>Chalé da Colina</h3>
+            <p class="price">a partir de R$ 760 / noite</p>
+            <p>Chalé independente com cozinha, deck e rede ao ar livre.</p>
+            <a href="#" class="btn">Reservar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">O que dizem os hóspedes</h2>
+      <p class="section-subtitle">Experiências reais de quem já se encantou</p>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <i class="fas fa-quote-right"></i>
+          <p>“Lugar mágico! O café da manhã é um espetáculo e a atenção aos detalhes fez toda a diferença. Voltaremos em breve.”</p>
+          <div class="guest-name">— Mariana & Ricardo</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-right"></i>
+          <p>“A Suíte Montanha superou as expectativas. Acordar com aquela vista e o silêncio da serra não tem preço.”</p>
+          <div class="guest-name">— Felipe A.</div>
+        </div>
+        <div class="testimonial">
+          <i class="fas fa-quote-right"></i>
+          <p>“Hospedagem charmosa e equipe acolhedora. Perfeito para descansar e se reconectar com a natureza.”</p>
+          <div class="guest-name">— Clara & João</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contato">
+    <div class="container">
+      <h2>Pronto para uma pausa revigorante?</h2>
+      <p>Consulte disponibilidade e garanta sua reserva com condições especiais.</p>
+      <a href="#" class="btn">Fale conosco pelo WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="logo" style="color: #d4b68a; margin-bottom: 8px;">Villa <span style="color:white">Serenità</span></div>
+      <p>Estrada da Serra, km 12 • Campo do Meio, MG</p>
+      <p>contato@villaserinita.com.br • (35) 9 9999-0000</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <p style="margin-top: 16px; font-size:0.8rem;">© 2026 Villa Serenità Hospedaria • Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
